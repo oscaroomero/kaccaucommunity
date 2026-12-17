@@ -118,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let i = 0;
 
   function show(n) {
+    if (n < 0 || n >= steps.length) return;
     steps[i].classList.remove("on");
     i = n;
     steps[i].classList.add("on");
@@ -141,19 +142,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const url = window.KC && window.KC.envioSolicitudes;
     if (!url) return;
     try {
-      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).catch(() => {});
     } catch (e) {}
   }
 
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (i >= steps.length - 1) return;
     if (!valid()) { err.textContent = "Rellena esto para seguir."; return; }
     if (i === steps.length - 2) {
       document.getElementById("quien").textContent = (form.nombre.value.trim().split(" ")[0]) || "crack";
       const r = window.KC && window.KC.reservaLlamada;
       if (r) { const a = document.getElementById("reserva"); a.href = r; a.target = "_blank"; a.rel = "noopener";
         a.addEventListener("click", () => setTimeout(() => (location.href = "tu-llamada.html"), 400)); }
-      await send();
+      send();
     }
     show(i + 1);
   });
