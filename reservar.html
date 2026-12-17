@@ -87,9 +87,9 @@
           const j = await r.json();
           if (j.reservada) { location.href = "tu-llamada.html"; return; }
         } catch (e) {}
-        setTimeout(mira, 5000);
+        setTimeout(mira, 3000);
       };
-      setTimeout(mira, 5000);
+      setTimeout(mira, 3000);
     }
 
     const video = document.querySelector('[data-video="videoInicio"]');
