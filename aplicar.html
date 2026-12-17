@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicita tu plaza · KaccauCommunity</title>
+<link rel="icon" href="img/logo-naranja.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="config.js" defer></script>
+<style>
+  .apply { min-height: calc(100svh - 71px); max-width: 560px; margin: 0 auto; padding: 44px 24px 60px; }
+  .progress { height: 2px; background: var(--line); margin-bottom: 44px; position: relative; }
+  .progress i { position: absolute; inset: 0 auto 0 0; background: var(--orange); width: 0; transition: width 0.5s var(--ease); }
+  .progress i::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+  .step { display: none; animation: stepIn 0.45s var(--ease); }
+  .step.on { display: block; }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(12px); } }
+  .q { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 6vw, 42px); line-height: 1.08; margin: 0 0 30px; }
+  .q em { font-family: var(--script); font-style: normal; color: var(--orange); font-size: 1.15em; }
+  .note { color: var(--soft); font-size: 14px; margin: -18px 0 26px; }
+  .field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(251 243 234 / 0.25); color: var(--cream); font: 400 19px var(--sans); padding: 10px 0; border-radius: 0; }
+  .field::placeholder { color: rgb(251 243 234 / 0.35); }
+  .field:focus { outline: none; border-bottom-color: var(--orange); }
+  textarea.field { min-height: 110px; resize: vertical; line-height: 1.5; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); padding: 14px 16px; cursor: pointer; transition: border-color 0.2s; }
+  .opt:hover, .opt:has(input:checked) { border-color: var(--orange); }
+  .opt input { accent-color: var(--orange); }
+  .nav { display: flex; gap: 12px; align-items: center; margin-top: 30px; }
+  .back { background: none; border: 0; color: var(--soft); cursor: pointer; font: 500 14px var(--sans); }
+  .err { color: var(--orange-2); font-size: 14px; margin-top: 12px; min-height: 1.4em; }
+  .done p { color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html"><img src="img/logo-naranja.png" alt="KaccauCommunity"></a></header>
+
+<main class="apply">
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <form id="f" novalidate>
+
+    <section class="step on" data-k="nombre">
+      <h1 class="q">Empecemos, ¿cómo te <em>llamas</em>?</h1>
+      <input class="field" name="nombre" autocomplete="name" placeholder="Nombre" required>
+    </section>
+
+    <section class="step" data-k="edad">
+      <h2 class="q">¿Cuántos <em>años</em> tienes?</h2>
+      <input class="field" name="edad" inputmode="numeric" placeholder="Edad" required>
+    </section>
+
+    <section class="step" data-k="ciudad">
+      <h2 class="q">¿Desde qué <em>ciudad</em> nos escribes?</h2>
+      <input class="field" name="ciudad" autocomplete="address-level2" placeholder="Ciudad" required>
+    </section>
+
+    <section class="step" data-k="instagram">
+      <h2 class="q">¿Cuál es tu <em>Instagram</em>?</h2>
+      <p class="note">El tuyo o el de tu proyecto. Así te conocemos un poco antes de la llamada.</p>
+      <input class="field" name="instagram" placeholder="@usuario" required>
+    </section>
+
+    <section class="step" data-k="proyecto">
+      <h2 class="q">¿Qué estás <em>construyendo</em>?</h2>
+      <p class="note">Cuéntanos tu proyecto o la idea que quieres sacar adelante, aunque esté empezando.</p>
+      <textarea class="field" name="proyecto" placeholder="Escribe aquí" required></textarea>
+    </section>
+
+    <section class="step" data-k="motivo">
+      <h2 class="q">¿Por qué quieres entrar en <em>KaccauCommunity</em>?</h2>
+      <textarea class="field" name="motivo" placeholder="Escribe aquí" required></textarea>
+    </section>
+
+    <section class="step" data-k="tiempo">
+      <h2 class="q">¿Cuánto <em>tiempo</em> le dedicas a la semana?</h2>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="tiempo" value="Menos de 5 horas" required> Menos de 5 horas</label>
+        <label class="opt"><input type="radio" name="tiempo" value="Entre 5 y 15 horas"> Entre 5 y 15 horas</label>
+        <label class="opt"><input type="radio" name="tiempo" value="Más de 15 horas"> Más de 15 horas</label>
+        <label class="opt"><input type="radio" name="tiempo" value="Me dedico a ello del todo"> Me dedico a ello del todo</label>
+      </div>
+    </section>
+
+    <section class="step" data-k="email">
+      <h2 class="q">¿A qué <em>correo</em> te escribimos?</h2>
+      <input class="field" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+    </section>
+
+    <section class="step" data-k="telefono">
+      <h2 class="q">Y por último, tu <em>WhatsApp</em></h2>
+      <p class="note">Solo lo usaremos para lo de tu llamada.</p>
+      <input class="field" type="tel" name="telefono" autocomplete="tel" placeholder="+34 600 000 000" required>
+    </section>
+
+    <section class="step done" data-k="fin">
+      <h2 class="q">Gracias, <em id="quien">crack</em>. Ya casi está.</h2>
+      <p>El último paso es reservar tu videollamada conmigo. Elige el día y la hora que mejor te venga: te llegará la invitación de Google Meet al correo.</p>
+      <div class="nav"><a class="btn" id="reserva" href="tu-llamada.html">→ Reservar mi llamada</a></div>
+    </section>
+
+    <p class="err" id="err" role="alert"></p>
+    <div class="nav" id="nav">
+      <button class="btn" type="submit" id="next">→ Continuar</button>
+      <button class="back" type="button" id="back" hidden>← Atrás</button>
+    </div>
+  </form>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const steps = [...document.querySelectorAll(".step")];
+  const form = document.getElementById("f");
+  const bar = document.getElementById("bar");
+  const err = document.getElementById("err");
+  const back = document.getElementById("back");
+  const nav = document.getElementById("nav");
+  let i = 0;
+
+  function show(n) {
+    steps[i].classList.remove("on");
+    i = n;
+    steps[i].classList.add("on");
+    bar.style.width = Math.round((i / (steps.length - 1)) * 100) + "%";
+    back.hidden = i === 0 || i === steps.length - 1;
+    err.textContent = "";
+    if (i === steps.length - 1) { nav.hidden = true; return; }
+    const f = steps[i].querySelector("input, textarea");
+    if (f && f.type !== "radio") setTimeout(() => f.focus(), 50);
+  }
+
+  function valid() {
+    const fields = [...steps[i].querySelectorAll("input, textarea")];
+    if (fields[0]?.type === "radio") return fields.some((r) => r.checked);
+    return fields.every((f) => f.checkValidity() && f.value.trim() !== "");
+  }
+
+  async function send() {
+    const data = Object.fromEntries(new FormData(form));
+    try { localStorage.setItem("kc-solicitud", JSON.stringify({ nombre: data.nombre })); } catch (e) {}
+    const url = window.KC && window.KC.envioSolicitudes;
+    if (!url) return;
+    try {
+      await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    } catch (e) {}
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!valid()) { err.textContent = "Rellena esto para seguir."; return; }
+    if (i === steps.length - 2) {
+      document.getElementById("quien").textContent = (form.nombre.value.trim().split(" ")[0]) || "crack";
+      const r = window.KC && window.KC.reservaLlamada;
+      if (r) { const a = document.getElementById("reserva"); a.href = r; a.target = "_blank"; a.rel = "noopener";
+        a.addEventListener("click", () => setTimeout(() => (location.href = "tu-llamada.html"), 400)); }
+      await send();
+    }
+    show(i + 1);
+  });
+  back.addEventListener("click", () => show(i - 1));
+  form.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.tagName === "TEXTAREA" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+});
+</script>
+</body>
+</html>

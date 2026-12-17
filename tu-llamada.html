@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu llamada · KaccauCommunity</title>
+<link rel="icon" href="img/logo-naranja.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="config.js" defer></script>
+<style>
+  .stepnum { display: inline-block; color: var(--orange); font: 600 12px var(--sans); letter-spacing: 0.16em; margin: 34px 0 14px; }
+  .steps { max-width: 640px; margin: 28px auto 0; display: grid; gap: 0; text-align: left; border-top: 1px solid var(--line); }
+  .steps li { list-style: none; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .steps b { width: 32px; height: 32px; border: 1px solid var(--orange); color: var(--orange); display: grid; place-items: center; font: 600 14px var(--sans); }
+  .steps h3 { margin: 4px 0 4px; font: 600 16px var(--sans); }
+  .steps p { margin: 0; color: var(--soft); font-size: 14px; }
+  .invite { max-width: 420px; margin: 36px auto 0; background: #fbf3ea; color: #2a1509; text-align: left; font-size: 14px; box-shadow: 0 30px 60px rgb(0 0 0 / 0.4); }
+  .invite header { padding: 16px 18px; border-bottom: 1px solid #e6d9cb; font-weight: 600; }
+  .invite .warn { padding: 10px 18px; background: #f3e7d9; color: #7a6253; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .invite .warn span { border: 1px solid #2a1509; padding: 5px 10px; font-weight: 600; color: #2a1509; }
+  .invite .body { padding: 16px 18px; display: grid; gap: 4px; }
+  .invite .rsvp { display: flex; gap: 8px; padding: 0 18px 16px; }
+  .invite .rsvp span { border: 1px solid #d6c4b2; padding: 6px 14px; }
+  .invite .rsvp span:first-child { background: #44210e; color: #fbf3ea; border-color: #44210e; }
+  .invite .meet { margin: 0 18px 18px; background: #e8611f; color: #1d0f07; padding: 12px; text-align: center; font-weight: 600; }
+  .invite small { display: block; padding: 0 18px 16px; color: #7a6253; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top"><img src="img/logo-naranja.png" alt="KaccauCommunity"></header>
+
+  <section class="band pad center">
+    <p class="kicker">Solo para quien ya tiene su llamada reservada</p>
+    <h1 class="h1">Esta llamada decide si entras en <em>KaccauCommunity</em></h1>
+    <p class="lead">La pasa todo el que entra. Si encajas, ese mismo día te damos acceso.</p>
+
+    <span class="stepnum">PASO 1 · MIRA EL VÍDEO ENTERO ↓</span>
+    <div class="video" data-video="videoLlamada">
+      <div class="video__empty">Aquí va tu vídeo para antes de la llamada</div>
+      <button class="sound" type="button">🔊 Ver el vídeo</button>
+    </div>
+  </section>
+
+  <section class="band pad center" id="confirma">
+    <span class="stepnum" style="margin-top:0">PASO 2 · CONFIRMA TU LLAMADA</span>
+    <h2 class="h2">Acepta la invitación de <em>Google Meet</em></h2>
+    <p class="lead">Te ha llegado al correo con el día, la hora y el enlace de tu llamada. Acéptala y se quedará en tu calendario.</p>
+
+    <ol class="steps">
+      <li><b>1</b><div><h3>Abre el correo «Invitación»</h3><p>Llega de Google Calendar con tu nombre. Si no lo ves en la bandeja principal, mira en Promociones o en Spam.</p></div></li>
+      <li><b>2</b><div><h3>Pulsa «Añadir al calendario»</h3><p>Te sale si es la primera vez que te escribimos.</p></div></li>
+      <li><b>3</b><div><h3>Pulsa «Sí»</h3><p>Así nos confirmas que vas a estar y la llamada queda guardada.</p></div></li>
+      <li><b>4</b><div><h3>El día de la llamada, «Unirse con Google Meet»</h3><p>Mejor desde el ordenador, cinco minutos antes y en un sitio tranquilo.</p></div></li>
+    </ol>
+
+    <div class="invite" aria-label="Ejemplo de la invitación que te llegará">
+      <header>Invitación: KaccauCommunity · <span id="quien">tu nombre</span></header>
+      <div class="warn">Este evento aún no está en tu calendario <span>Añadir al calendario</span></div>
+      <div class="body"><strong>Llamada de admisión · KaccauCommunity</strong><span>El día y la hora de tu llamada</span></div>
+      <div class="rsvp"><span>Sí</span><span>Quizás</span><span>No</span></div>
+      <div class="meet">Unirse con Google Meet</div>
+      <small>meet.google.com/···</small>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot"><span>© 2026 KaccauCommunity</span><a href="https://kaccaugallery.com/policies/privacy-policy">Política de privacidad</a><span>Un proyecto de KaccauGallery</span></div>
+    <div class="foot-logo"><img src="img/logo-crema.png" alt=""></div>
+  </footer>
+</div>
+<script>
+  try { const s = JSON.parse(localStorage.getItem("kc-solicitud") || "{}"); if (s.nombre) document.getElementById("quien").textContent = s.nombre; } catch (e) {}
+</script>
+</body>
+</html>
