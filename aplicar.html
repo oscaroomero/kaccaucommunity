@@ -95,8 +95,8 @@
 
     <section class="step done" data-k="fin">
       <h2 class="q">Gracias, <em id="quien">crack</em>. Ya casi está.</h2>
-      <p>El último paso es reservar tu videollamada conmigo. Elige el día y la hora que mejor te venga: te llegará la invitación de Google Meet al correo.</p>
-      <div class="nav"><a class="btn" id="reserva" href="tu-llamada.html">→ Reservar mi llamada</a></div>
+      <p>El último paso es reservar tu videollamada conmigo. Elige el día y la hora que mejor te venga en el calendario.</p>
+      <div class="nav"><a class="btn" id="reserva" href="reservar.html">→ Reservar mi llamada</a></div>
     </section>
 
     <p class="err" id="err" role="alert"></p>
@@ -152,9 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!valid()) { err.textContent = "Rellena esto para seguir."; return; }
     if (i === steps.length - 2) {
       document.getElementById("quien").textContent = (form.nombre.value.trim().split(" ")[0]) || "crack";
-      const r = window.KC && window.KC.reservaLlamada;
-      if (r) { const a = document.getElementById("reserva"); a.href = r; a.target = "_blank"; a.rel = "noopener";
-        a.addEventListener("click", () => setTimeout(() => (location.href = "tu-llamada.html"), 400)); }
       send();
     }
     show(i + 1);
