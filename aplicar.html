@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function send() {
     const data = Object.fromEntries(new FormData(form));
-    try { localStorage.setItem("kc-solicitud", JSON.stringify({ nombre: data.nombre })); } catch (e) {}
+    try { localStorage.setItem("kc-solicitud", JSON.stringify({ nombre: data.nombre, email: data.email })); } catch (e) {}
     const url = window.KC && window.KC.envioSolicitudes;
     if (!url) return;
     try {

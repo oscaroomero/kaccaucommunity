@@ -9,11 +9,15 @@
 <script src="config.js" defer></script>
 <style>
   .stepnum { display: inline-block; color: var(--orange); font: 600 12px var(--sans); letter-spacing: 0.16em; margin: 34px 0 14px; }
-  .agenda { max-width: 760px; margin: 28px auto 0; background: #fbf3ea; border: 1px solid var(--line); box-shadow: 0 30px 60px rgb(0 0 0 / 0.4); }
-  .agenda iframe { display: block; width: 100%; height: 720px; border: 0; }
-  .agenda__empty { padding: 70px 24px; color: #7a6253; font-size: 15px; }
-  .done { margin-top: 34px; }
-  .done p { color: var(--soft); font-size: 14px; margin: 14px 0 0; }
+  .agenda { max-width: 760px; margin: 0 auto; background: #fbf3ea; border: 1px solid var(--line); box-shadow: 0 30px 60px rgb(0 0 0 / 0.4); }
+  .agenda iframe { display: block; width: 100%; height: 760px; border: 0; }
+  .agenda__lock { padding: 60px 24px; color: #7a6253; font-size: 15px; display: grid; justify-items: center; gap: 6px; }
+  .agenda__lock p { margin: 8px 0 0; }
+  .lock { width: 22px; height: 16px; border: 2px solid #7a6253; border-radius: 3px; position: relative; margin-top: 10px; }
+  .lock::before { content: ""; position: absolute; left: 3px; top: -12px; width: 12px; height: 12px; border: 2px solid #7a6253; border-bottom: 0; border-radius: 8px 8px 0 0; }
+  .link { background: none; border: 0; color: #7a6253; text-decoration: underline; font: 13px var(--sans); cursor: pointer; margin-top: 10px; }
+  .estado { color: var(--soft); font-size: 14px; margin: 18px 0 0; }
+  .estado a { color: var(--orange); }
 </style>
 </head>
 <body>
@@ -22,26 +26,24 @@
 
   <section class="band pad center">
     <p class="kicker">Tu solicitud está enviada</p>
-    <h1 class="h1"><span id="quien">Último paso</span>: reserva tu <em>llamada</em></h1>
-    <p class="lead">Nadie entra en KaccauCommunity sin hablar antes conmigo. Mira el vídeo y elige el día y la hora que mejor te vengan.</p>
+    <h1 class="h1"><span id="quien">Antes de reservar</span>, mira este <em>vídeo</em></h1>
+    <p class="lead">Cuando termine, justo debajo te aparecerán mis horas libres para la videollamada.</p>
 
     <span class="stepnum">PASO 1 · MIRA EL VÍDEO ↓</span>
     <div class="video" data-video="videoInicio">
       <div class="video__empty">Aquí va el vídeo de presentación</div>
       <button class="sound" type="button">Ver el vídeo</button>
     </div>
-  </section>
 
-  <section class="band pad center" id="agenda">
-    <span class="stepnum" style="margin-top:0">PASO 2 · ELIGE DÍA Y HORA</span>
-    <h2 class="h2">Reserva tu videollamada <em>conmigo</em></h2>
-    <p class="lead">Son unos minutos por Google Meet. Al reservar te llegará la invitación al correo.</p>
-    <div class="agenda" id="caja"><div class="agenda__empty">Aquí irá el calendario para reservar la llamada.</div></div>
-
-    <div class="done">
-      <a class="btn" href="tu-llamada.html">→ Ya he reservado mi llamada</a>
-      <p>Pulsa aquí solo cuando hayas elegido tu hora.</p>
+    <span class="stepnum" id="paso2">PASO 2 · ELIGE DÍA Y HORA</span>
+    <div class="agenda" id="caja">
+      <div class="agenda__lock">
+        <span class="lock" aria-hidden="true"></span>
+        <p>Las horas se desbloquean al terminar el vídeo.</p>
+        <button type="button" class="link" id="saltar">No puedo ver el vídeo</button>
+      </div>
     </div>
+    <p class="estado" id="estado" hidden>En cuanto reserves te llevamos al último paso. <a href="tu-llamada.html">Ya he reservado</a></p>
   </section>
 
   <footer>
@@ -51,14 +53,50 @@
 </div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    try { const s = JSON.parse(localStorage.getItem("kc-solicitud") || "{}");
-      if (s.nombre) document.getElementById("quien").textContent = s.nombre.trim().split(" ")[0] + ", último paso"; } catch (e) {}
-    const url = window.KC && window.KC.reservaLlamada;
-    if (url) {
-      const f = document.createElement("iframe");
-      f.src = url; f.title = "Reservar llamada"; f.loading = "lazy";
-      const caja = document.getElementById("caja"); caja.innerHTML = ""; caja.appendChild(f);
+    let datos = {};
+    try { datos = JSON.parse(localStorage.getItem("kc-solicitud") || "{}"); } catch (e) {}
+    if (datos.nombre) document.getElementById("quien").textContent = datos.nombre.trim().split(" ")[0] + ", antes de reservar";
+
+    const KC = window.KC || {};
+    const caja = document.getElementById("caja");
+    const estado = document.getElementById("estado");
+    let abierta = false;
+
+    function abrir() {
+      if (abierta) return; abierta = true;
+      if (KC.reservaLlamada) {
+        const f = document.createElement("iframe");
+        f.src = KC.reservaLlamada; f.title = "Reservar llamada";
+        caja.innerHTML = ""; caja.appendChild(f);
+      }
+      estado.hidden = false;
+      document.getElementById("paso2").scrollIntoView({ behavior: "smooth", block: "start" });
+      vigilar();
     }
+
+    // Comprueba en el calendario si esta persona ya ha reservado y la lleva al último paso.
+    function vigilar() {
+      const url = KC.envioSolicitudes, email = datos.email;
+      if (!url || !email) return;
+      const fin = Date.now() + 45 * 60 * 1000;
+      const mira = async () => {
+        if (Date.now() > fin) return;
+        try {
+          const r = await fetch(url + "?email=" + encodeURIComponent(email));
+          const j = await r.json();
+          if (j.reservada) { location.href = "tu-llamada.html"; return; }
+        } catch (e) {}
+        setTimeout(mira, 6000);
+      };
+      setTimeout(mira, 8000);
+    }
+
+    const video = document.querySelector('[data-video="videoInicio"]');
+    video.addEventListener("ended", abrir, true);
+    video.addEventListener("timeupdate", (e) => {
+      const v = e.target; if (v.duration && v.currentTime > v.duration - 1.5) abrir();
+    }, true);
+    document.getElementById("saltar").addEventListener("click", abrir);
   });
 </script>
 </body>
