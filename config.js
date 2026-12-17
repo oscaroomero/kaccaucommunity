@@ -5,7 +5,7 @@ window.KC = {
   // Vídeo de la página "Tu llamada".
   videoLlamada: "videos/llamada.mp4",
   // Dónde se envían las solicitudes (por ejemplo, un formulario de Formspree). Vacío = no se envían.
-  envioSolicitudes: "",
+  envioSolicitudes: "https://script.google.com/macros/s/AKfycbxZdkj32ZCdyWOsFrnYu-07gMQ-jlq02cRbfGc3nOEPpwiimAKfOcGBuC05QXG6Pb8r/exec",
   // Enlace para reservar la videollamada (Google Calendar, Calendly o Cal.com).
   reservaLlamada: "",
   // Instagram de la marca.
