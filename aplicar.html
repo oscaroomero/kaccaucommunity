@@ -38,6 +38,7 @@
 <main class="apply">
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <form id="f" novalidate>
+    <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
     <section class="step on" data-k="nombre">
       <h1 class="q">Empecemos, ¿cómo te <em>llamas</em>?</h1>
@@ -140,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const url = window.KC && window.KC.envioSolicitudes;
     if (!url) return;
     try {
-      await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
     } catch (e) {}
   }
 
