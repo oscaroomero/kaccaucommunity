@@ -76,19 +76,20 @@
 
     // Comprueba en el calendario si esta persona ya ha reservado y la lleva al último paso.
     function vigilar() {
-      const url = KC.envioSolicitudes, email = datos.email;
-      if (!url || !email) return;
+      const url = KC.envioSolicitudes, email = datos.email || "", nombre = datos.nombre || "";
+      if (!url || (!email && !nombre)) return;
+      const t = Date.now();
       const fin = Date.now() + 45 * 60 * 1000;
       const mira = async () => {
         if (Date.now() > fin) return;
         try {
-          const r = await fetch(url + "?email=" + encodeURIComponent(email));
+          const r = await fetch(url + "?email=" + encodeURIComponent(email) + "&nombre=" + encodeURIComponent(nombre) + "&t=" + t, { cache: "no-store" });
           const j = await r.json();
           if (j.reservada) { location.href = "tu-llamada.html"; return; }
         } catch (e) {}
-        setTimeout(mira, 6000);
+        setTimeout(mira, 5000);
       };
-      setTimeout(mira, 8000);
+      setTimeout(mira, 5000);
     }
 
     const video = document.querySelector('[data-video="videoInicio"]');
