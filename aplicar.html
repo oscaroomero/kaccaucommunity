@@ -30,6 +30,11 @@
   .back { background: none; border: 0; color: var(--soft); cursor: pointer; font: 500 14px var(--sans); }
   .err { color: var(--orange-2); font-size: 14px; margin-top: 12px; min-height: 1.4em; }
   .done p { color: var(--soft); }
+  .check { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; font-size: 15px; color: var(--cream); cursor: pointer; line-height: 1.4; }
+  .check + .check { margin-top: 12px; }
+  .check input { accent-color: var(--orange); width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+  .check a, .legal a { color: var(--orange); }
+  .legal { color: var(--soft); font-size: 12px; line-height: 1.55; margin: 20px 0 0; }
 </style>
 </head>
 <body>
@@ -47,7 +52,8 @@
 
     <section class="step" data-k="edad">
       <h2 class="q">¿Cuántos <em>años</em> tienes?</h2>
-      <input class="field" name="edad" inputmode="numeric" placeholder="Edad" required>
+      <p class="note">KaccauCommunity es solo para mayores de 18 años.</p>
+      <input class="field" name="edad" inputmode="numeric" maxlength="2" placeholder="Edad" required>
     </section>
 
     <section class="step" data-k="ciudad">
@@ -91,6 +97,9 @@
       <h2 class="q">Y por último, tu <em>WhatsApp</em></h2>
       <p class="note">Solo lo usaremos para lo de tu llamada.</p>
       <input class="field" type="tel" name="telefono" autocomplete="tel" placeholder="+34 600 000 000" required>
+      <label class="check"><input type="checkbox" name="mayor_de_edad" value="si" required> <span>Tengo 18 años o más.</span></label>
+      <label class="check"><input type="checkbox" name="acepto_privacidad" value="si" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <p class="legal">Responsable: Óscar, creador de KaccauGallery. Usamos tus datos solo para valorar tu solicitud y organizar tu videollamada. Se guardan en Google y no se ceden a nadie. Puedes acceder a ellos, corregirlos o pedir que los borremos escribiendo a kaccaugallery@gmail.com. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
     </section>
 
     <section class="step done" data-k="fin">
@@ -149,6 +158,20 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (i >= steps.length - 1) return;
+    const k = steps[i].dataset.k;
+    if (k === "edad") {
+      const n = parseInt(form.edad.value, 10);
+      if (!(n >= 18 && n <= 99)) {
+        err.textContent = n > 0 && n < 18
+          ? "KaccauCommunity es solo para mayores de 18 años. Te esperamos cuando los cumplas."
+          : "Escribe tu edad en números.";
+        return;
+      }
+    }
+    if (k === "telefono" && !(form.mayor_de_edad.checked && form.acepto_privacidad.checked)) {
+      err.textContent = form.telefono.value.trim() ? "Marca las dos casillas para seguir." : "Rellena esto para seguir.";
+      return;
+    }
     if (!valid()) { err.textContent = "Rellena esto para seguir."; return; }
     if (i === steps.length - 2) {
       document.getElementById("quien").textContent = (form.nombre.value.trim().split(" ")[0]) || "crack";
